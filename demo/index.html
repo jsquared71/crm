@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DataLogic CRM Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>DataLogic CRM Rebuild Demo</h1>
+      <p>Interactive prototype of the Teams-based Power Apps CRM structure.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Workflow Sections</h2>
+        <div class="tabs" role="tablist" aria-label="CRM Sections">
+          <button class="tab active" data-tab="companies">Companies/Organizations</button>
+          <button class="tab" data-tab="contacts">Contacts</button>
+          <button class="tab" data-tab="connects">Origin of Connect</button>
+          <button class="tab" data-tab="data-entry">Data Entry Form</button>
+        </div>
+
+        <div class="panel active" id="companies">
+          <h3>Companies/Organizations</h3>
+          <ul>
+            <li>Company Name</li>
+            <li>Industry</li>
+            <li>ZIP Code</li>
+            <li>Organization Description (small, medium, large, nonprofit, government, academic)</li>
+          </ul>
+          <p class="muted">Revenue is intentionally removed and tracked in Data Entry Form.</p>
+        </div>
+
+        <div class="panel" id="contacts">
+          <h3>Contacts</h3>
+          <ul>
+            <li>Name + Title</li>
+            <li>Organization link</li>
+            <li>Projects (multi-link)</li>
+            <li>Notes (renamed from Personal Notes)</li>
+          </ul>
+          <p class="muted">Removed: personal address/email/phone, reporting relationships, revenue, date of hire.</p>
+        </div>
+
+        <div class="panel" id="connects">
+          <h3>Origin of Connect</h3>
+          <ul>
+            <li>Interaction source/origin</li>
+            <li>Linked contact and/or organization</li>
+            <li>Interaction Notes (context + comments combined)</li>
+          </ul>
+          <p class="muted">Project field removed for flexibility.</p>
+        </div>
+
+        <div class="panel" id="data-entry">
+          <h3>Data Entry Form (formerly Projects)</h3>
+          <ul>
+            <li>Name, Center, Project Title</li>
+            <li>Beginning/End Dates, Narrative</li>
+            <li>Organizations Served (multi-select)</li>
+            <li>Attendee Count, Regional Status, Event Free?</li>
+            <li>Revenue, Faculty Pay, Profit</li>
+          </ul>
+          <p class="muted">Minority question removed.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Relationship Demo</h2>
+        <p>Shows many-to-many links between Data Entries and Organizations using a junction table concept.</p>
+
+        <label for="entrySelect">Select Data Entry:</label>
+        <select id="entrySelect"></select>
+
+        <div id="entryDetails"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Demo only — visual prototype for project planning and stakeholder review.</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
